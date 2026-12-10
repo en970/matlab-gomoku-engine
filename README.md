@@ -182,7 +182,7 @@ each search node about 3.4 times cheaper than V3, so the same time budget search
 | V5e | extra evaluation terms, killer and history ordering | no gain beyond noise on held-out openings, not shipped |
 | V6 | threat-space search through open threes (VCT) | finds more puzzle wins, but no measurable gain in games, not shipped |
 | V7 | lookup tables and running threat counts | 1.4× more nodes, same moves; no measurable gain in games, not shipped |
-| V8 | transposition table | about 0.4 moves deeper; in testing |
+| V8 | transposition table | about 0.4 moves deeper, slightly better move quality; same game results, not shipped |
 
 The full story, including the experiments that failed, is in [DEVELOPMENT.md](DEVELOPMENT.md).
 
