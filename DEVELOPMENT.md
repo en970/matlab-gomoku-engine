@@ -103,6 +103,18 @@ searched first.
 - In games against the held-out bots (480 games, same openings, both colours) V8 scored 225-15 and V5b 224-16. The rule set
   before the run required a lead of more than 16, so V5b stays.
 
+## V9: opening book from long searches (not shipped)
+
+A 15-second search picks a different move from the normal 0.2-second one in about a third of early positions, so a book of 125
+early positions was computed with long searches. Positions are stored once for all 8 rotations and mirrors and for any
+translation, and used only away from the board edges.
+
+- Against the tuning bots, from an empty board: 55-5 instead of 51-9.
+- Against the held-out bots: **52-8 instead of 59-1.** As second player, the long search answers a centre stone from two cells
+  away instead of diagonally adjacent, and an opening-book sparring bot punishes it every time.
+- Lesson: the evaluation is not reliable on a nearly empty board, so a longer search there does not produce better opening moves.
+  This is the kind of result the held-out bots exist to catch.
+
 ## Deep tactics benchmark
 
 159 positions with proven answers: own forced wins, opponent forced wins, defending against threes,
