@@ -115,6 +115,13 @@ translation, and used only away from the board edges.
 - Lesson: the evaluation is not reliable on a nearly empty board, so a longer search there does not produce better opening moves.
   This is the kind of result the held-out bots exist to catch.
 
+## V10: evaluation fitted to game outcomes (not shipped)
+
+About 30,000 quiet positions from 2,500 finished games between the sparring bots (held-out bots excluded) were fitted with
+logistic regression: which window counts predict that the side to move goes on to win? The clearest signal was that an
+opponent's three-in-a-window is almost as important as our own (0.88 of it, where V5b used 0.4). With those weights the engine
+scored exactly the same as V5b against the tuning bots (188-12 each), so it was not taken further.
+
 ## Deep tactics benchmark
 
 159 positions with proven answers: own forced wins, opponent forced wins, defending against threes,
