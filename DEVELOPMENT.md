@@ -74,6 +74,19 @@ An AND/OR search over open threes as well as fours (VCT).
 - Found winning first moves in 17 puzzle positions that V5 misses even with much more time.
 - In real games on held-out openings it showed no measurable edge over V5, so V5 stayed.
 
+## V7: faster bookkeeping (not shipped)
+
+Window values read from lookup tables, running counts of four-stone windows, and a stored state per
+window for move ranking.
+
+- Same move as V5b in 100 of 100 positions at a fixed node budget, so it is a pure speed change.
+- About 1.4 times more nodes per move at the same time limit; average depth 4.35 to 4.69.
+- Tuning against the training bots: no parameter change beat the noise floor (identical engines differed
+  by 16 points over 224 games), so V7 keeps V5b's parameters.
+- Held-out bots: 222-18 against V5b's 216-24, inside the noise.
+- Against the baseline bots, V7 lost 2 games of 200 where V5b lost none, so by the rule fixed before
+  the run, V5b stays the engine.
+
 ## Deep tactics benchmark
 
 159 positions with proven answers: own forced wins, opponent forced wins, defending against threes,
@@ -94,9 +107,11 @@ searchers, a threat-search bot, an opening-book bot, a randomised searcher and a
 
 - The bots were split into a tuning group and a held-out group before any game was played.
 - Head-to-head, 20 openings × both colours each: 466 won, 54 lost, no illegal moves or crashes.
-- Every loss was replayed to find the first provably lost move. None of the 40 losses analysed so far
-  was a blunder with a known safe alternative; the positions were already lost to slow attacks
-  through threes, earlier than the engine could see.
+- All 87 losses from the arena (round robin and head-to-head) were replayed to find the first provably
+  lost move. None was a blunder with a known safe alternative: at the point where the prover can see
+  the loss, the 40 nearest alternatives also lose. The real mistake happens earlier, in quiet moves.
+- Most losses come against the searching bots, and when the engine moves second (54 losses moving
+  second against 33 moving first).
 
 ## What matters most
 

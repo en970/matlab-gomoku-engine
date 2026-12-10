@@ -162,7 +162,7 @@ each search node about 3.4 times cheaper than V3, so the same time budget search
 | Path | What it holds |
 |---|---|
 | [`GomokuAI.m`](GomokuAI.m) | the engine: one self-contained file |
-| [`engine/`](engine) | every development version, `gomokuV1` to `gomokuV6` |
+| [`engine/`](engine) | every development version, `gomokuV1` to `gomokuV7` |
 | [`bots/`](bots) | sparring opponents in many styles: pattern scorers, minimax, threat search, opening book, randomised |
 | [`harness/`](harness) | referee, win checker, brute-force oracle, threat prover, statistics |
 | [`tests/`](tests) | tactical fixtures, deep-tactics positions, regression positions |
@@ -181,6 +181,7 @@ each search node about 3.4 times cheaper than V3, so the same time budget search
 | V5b | minimum node floor for the forced-win search | fixes a missed forced win on a cold first call; **current engine** |
 | V5e | extra evaluation terms, killer and history ordering | no gain beyond noise on held-out openings, not shipped |
 | V6 | threat-space search through open threes (VCT) | finds more puzzle wins, but no measurable gain in games, not shipped |
+| V7 | lookup tables and running threat counts | 1.4× more nodes, same moves; no measurable gain in games, not shipped |
 
 The full story, including the experiments that failed, is in [DEVELOPMENT.md](DEVELOPMENT.md).
 
