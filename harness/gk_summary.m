@@ -1,0 +1,9 @@
+function gk_summary(T)
+for side = 1:2
+    m = T.side == side;
+    fprintf('  %s vs %s as P%d: W %d D %d L %d | non-five %d | p95 %.0f ms max %.0f ms | unique %d/%d\n', ...
+        T.engine{1}, T.opponent{1}, side, nnz(strcmp(T.result(m),'W')), nnz(strcmp(T.result(m),'D')), ...
+        nnz(strcmp(T.result(m),'L')), nnz(~strcmp(T.reason(m),'five')), max(T.p95_ms(m)), max(T.max_ms(m)), ...
+        numel(unique(T.moveList(m))), nnz(m));
+end
+end
