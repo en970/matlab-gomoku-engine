@@ -87,6 +87,17 @@ window for move ranking.
 - Against the baseline bots, V7 lost 2 games of 200 where V5b lost none, so by the rule fixed before
   the run, V5b stays the engine.
 
+## V8: transposition table (in testing)
+
+The search remembers positions it has already scored, keyed by a hash of the stones (deterministic keys from a fixed
+Park-Miller sequence, so no random numbers are used). Cached bounds cut off repeated subtrees, and the cached best move is
+searched first.
+
+- All edge cases and tactical positions pass; the incremental bookkeeping never drifts.
+- About 0.3 to 0.4 moves deeper at the same effort; same move as V5b in 50 of 54 positions.
+- A first benchmark that replays lost games from a few moves before the loss turned out too noisy to judge this: even three
+  times more search changed only 2 of 107 results net, with 16 games flipping. A lower-noise benchmark is being built.
+
 ## Deep tactics benchmark
 
 159 positions with proven answers: own forced wins, opponent forced wins, defending against threes,
