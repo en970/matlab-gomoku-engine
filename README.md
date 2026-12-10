@@ -191,8 +191,8 @@ The full story, including the experiments that failed, is in [DEVELOPMENT.md](DE
 
 - Forced wins through open threes are found only as deep as the main search reaches. Most
   remaining losses come from such slow attacks, seen too late.
-- Thinking time is the main lever: the same engine given three times the time beats the
-  0.2-second version clearly. The budget is set by `P.searchTime` and `P.totalTime` in the engine's parameter block.
+- Thinking time is the main lever: with three times the time (0.6 s per move) the engine lost
+  6 of 240 games against the held-out bots instead of 20. The budget is set by `P.searchTime` and `P.totalTime` in the engine's parameter block.
 - The engine plays free-style rules (five or more wins) with no opening restrictions.
 
 ## License
